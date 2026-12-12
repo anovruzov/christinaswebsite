@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Learn - Enrolled Agents | Christina's Tax Services</title>
     <meta name="description" content="What is an Enrolled Agent, how they help, and why to choose an EA for IRS representation.">
+    <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="shortcut icon" href="favicon.png" type="image/png">
@@ -16,17 +17,23 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <div class="logo-center">
+            <div class="brand">
                 <a href="index.html">
-                    <img src="christina_logo.webp" alt="Christina's Tax Services" class="logo-image">
+                    <img src="butterfly.svg" width="38" height="38" alt="">
+                    <span><strong>Christina’s</strong><small>Tax services, inc.</small></span>
                 </a>
             </div>
-            <nav class="nav" id="main-nav">
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" hidden>Menu</button>
+            <div class="view-controls" hidden>
+                <label for="site-view">Site view</label>
+                <select id="site-view">
+                    <option value="professional">Professional View</option>
+                    <option value="christina">Christina's View</option>
+                    <option value="accessible">Accessible View</option>
+                </select>
+                <button type="button" id="motion-toggle">Pause motion</button>
+            </div>
+            <nav class="nav" id="main-nav" aria-label="Main navigation">
                 <ul class="nav-list" id="nav-list">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
@@ -34,17 +41,18 @@
                     <li><a href="checklist.html">Checklist</a></li>
                     <li><a href="news-events.html">News & Events</a></li>
                     <li><a href="contact.html">Contact</a></li>
-                    <li><a href="learn.html" class="active">Learn</a></li>
+                    <li><a href="learn.html" class="active" aria-current="page">Learn</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <main id="main-content" class="learn-page">
+    <main id="main-content" tabindex="-1" class="learn-page">
         <!-- Hero -->
         <section class="page-section full-bleed light learn-hero">
             <div class="content-wrapper">
                 <div class="enrolled-agents-box learn-hero-box">
+                    <p class="eyebrow"><span>07</span> The tax library</p>
                     <h1 class="question-text"><strong>What Qualifies an Enrolled Agent?</strong></h1>
                 </div>
             </div>
@@ -148,12 +156,16 @@
     <!-- Footer -->
     <footer id="contact" class="footer-section dark">
         <div class="content-wrapper">
-            <p>(713) 781-8291</p>
-            <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            <div class="footer-office">
+                <p class="footer-name">Christina’s Tax Services, Inc.</p>
+                <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            </div>
+            <a href="tel:+17137818291">(713) 781-8291</a>
             <p class="copyright">©2026 Christina's Tax Services, Inc.</p>
         </div>
     </footer>
 
+    <script src="garden.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

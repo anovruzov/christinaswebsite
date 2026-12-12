@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Christina's Tax Services</title>
+    <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="shortcut icon" href="favicon.png" type="image/png">
@@ -15,20 +16,26 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <div class="logo-center">
+            <div class="brand">
                 <a href="index.html">
-                    <img src="christina_logo.webp" alt="Christina's Tax Services Logo" class="logo-image">
+                    <img src="butterfly.svg" width="38" height="38" alt="">
+                    <span><strong>Christina’s</strong><small>Tax services, inc.</small></span>
                 </a>
             </div>
-            <nav class="nav" id="main-nav">
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" hidden>Menu</button>
+            <div class="view-controls" hidden>
+                <label for="site-view">Site view</label>
+                <select id="site-view">
+                    <option value="professional">Professional View</option>
+                    <option value="christina">Christina's View</option>
+                    <option value="accessible">Accessible View</option>
+                </select>
+                <button type="button" id="motion-toggle">Pause motion</button>
+            </div>
+            <nav class="nav" id="main-nav" aria-label="Main navigation">
                 <ul class="nav-list" id="nav-list">
                     <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="about.html" class="active" aria-current="page">About</a></li>
                     <li><a href="services.html">Services</a></li>
                     <li><a href="checklist.html">Checklist</a></li>
                     <li><a href="news-events.html">News & Events</a></li>
@@ -40,19 +47,20 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section with Headshot -->
         <section class="about-hero">
             <div class="content-wrapper">
                 <div class="about-hero-grid">
                     <div class="headshot-card">
-                        <img src="image.png" alt="Christina Dharamsingh" class="headshot-image">
+                        <img src="christina-portrait.webp" alt="Christina Dharamsingh" class="headshot-image" width="520" height="781" fetchpriority="high">
                     </div>
                     <div class="about-hero-text">
+                        <p class="eyebrow"><span>02</span> The founder</p>
                         <h1>Christina Dharamsingh, EA</h1>
                         <p class="role">Former IRS Revenue Agent</p>
                         <div class="about-badge">
-                            <img src="enrolledagentseal.webp" alt="Enrolled Agent" class="about-badge-img">
+                            <img src="enrolledagentseal.webp" alt="Enrolled Agent" class="about-badge-img" width="405" height="398" decoding="async">
                             <span><strong>Enrolled to Practice before the IRS</strong></span>
                         </div>
                         <p class="about-intro">Specializing in taxation, management, and compliance for individuals and businesses with nearly five decades of trusted experience.</p>
@@ -137,12 +145,16 @@
     <!-- Footer -->
     <footer id="contact" class="footer-section dark">
         <div class="content-wrapper">
-            <p>(713) 781-8291</p>
-            <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            <div class="footer-office">
+                <p class="footer-name">Christina’s Tax Services, Inc.</p>
+                <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            </div>
+            <a href="tel:+17137818291">(713) 781-8291</a>
             <p class="copyright">©2026 Christina's Tax Services, Inc.</p>
         </div>
     </footer>
 
+    <script src="garden.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

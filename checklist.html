@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checklist — Christina's Tax Services</title>
     <meta name="description" content="Tax filing documents and checklists for individuals and businesses at Christina's Tax Services.">
+    <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="shortcut icon" href="favicon.png" type="image/png">
@@ -16,22 +17,28 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <div class="logo-center">
+            <div class="brand">
                 <a href="index.html">
-                    <img src="christina_logo.webp" alt="Christina's Tax Services" class="logo-image">
+                    <img src="butterfly.svg" width="38" height="38" alt="">
+                    <span><strong>Christina’s</strong><small>Tax services, inc.</small></span>
                 </a>
             </div>
-            <nav class="nav" id="main-nav">
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" hidden>Menu</button>
+            <div class="view-controls" hidden>
+                <label for="site-view">Site view</label>
+                <select id="site-view">
+                    <option value="professional">Professional View</option>
+                    <option value="christina">Christina's View</option>
+                    <option value="accessible">Accessible View</option>
+                </select>
+                <button type="button" id="motion-toggle">Pause motion</button>
+            </div>
+            <nav class="nav" id="main-nav" aria-label="Main navigation">
                 <ul class="nav-list" id="nav-list">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
-                    <li><a href="checklist.html" class="active">Checklist</a></li>
+                    <li><a href="checklist.html" class="active" aria-current="page">Checklist</a></li>
                     <li><a href="news-events.html">News & Events</a></li>
                     <li><a href="contact.html">Contact</a></li>
                     <li><a href="learn.html">Learn</a></li>
@@ -41,13 +48,15 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         <div class="floating-hero">
             <section class="checklist-hero">
                 <div class="content-wrapper checklist-hero-inner">
-                    <h1>TAX FILING DOCUMENTS</h1>
+                    <p class="eyebrow"><span>04</span> Client resources</p>
+                    <h1>Tax filing documents</h1>
                     <p class="hero-sub">CORPORATION | FRANCHISE | INDIVIDUAL - ALL CHECKLIST DOCUMENTS ARE AT THE BOTTOM OF THIS PAGE</p>
                     <p class="hero-sub hero-sub-discount"><strong>SPECIAL DISCOUNTS TO FIRST RESPONDERS AND MILITARY TAXPAYERS</strong></p>
+                    <a href="#documents" class="btn btn-primary">Jump to documents <span aria-hidden="true">↓</span></a>
                 </div>
             </section>
         </div>
@@ -104,7 +113,7 @@
             </div>
         </section>
 
-        <section class="checklist-docs">
+        <section class="checklist-docs" id="documents" aria-label="Document downloads">
             <div class="content-wrapper checklist-hero-inner">
                 <div class="doc-box">
                     <span>DOCUMENTS</span>
@@ -158,12 +167,16 @@
     <!-- Footer -->
     <footer id="contact" class="footer-section dark">
         <div class="content-wrapper">
-            <p>(713) 781-8291</p>
-            <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            <div class="footer-office">
+                <p class="footer-name">Christina’s Tax Services, Inc.</p>
+                <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            </div>
+            <a href="tel:+17137818291">(713) 781-8291</a>
             <p class="copyright">©2026 Christina's Tax Services, Inc.</p>
         </div>
     </footer>
 
+    <script src="garden.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

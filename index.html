@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Professional Tax Services in Houston, TX. Expert tax preparation, planning, and IRS representation.">
     <title>Christina's Tax Services</title>
+    <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="shortcut icon" href="favicon.png" type="image/png">
@@ -16,19 +17,25 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <div class="logo-center">
+            <div class="brand">
                 <a href="index.html">
-                    <img src="christina_logo.webp" alt="Christina's Tax Services" class="logo-image">
+                    <img src="butterfly.svg" width="38" height="38" alt="">
+                    <span><strong>Christina’s</strong><small>Tax services, inc.</small></span>
                 </a>
             </div>
-            <nav class="nav" id="main-nav">
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" hidden>Menu</button>
+            <div class="view-controls" hidden>
+                <label for="site-view">Site view</label>
+                <select id="site-view">
+                    <option value="professional">Professional View</option>
+                    <option value="christina">Christina's View</option>
+                    <option value="accessible">Accessible View</option>
+                </select>
+                <button type="button" id="motion-toggle">Pause motion</button>
+            </div>
+            <nav class="nav" id="main-nav" aria-label="Main navigation">
                 <ul class="nav-list" id="nav-list">
-                    <li><a href="index.html" class="active home-link">Home</a></li>
+                    <li><a href="index.html" class="active home-link" aria-current="page">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
                     <li><a href="checklist.html">Checklist</a></li>
@@ -41,22 +48,35 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content">
-        <!-- Section 1: Title Banner with Butterfly -->
-        <section class="page-section full-bleed dark">
-            <div class="content-wrapper">
-                <div class="title-banner-container">
-                    <img src="purplebutterfly.webp" alt="Purple butterfly" class="butterfly-overlay">
-                    <img src="title .webp" alt="Taxation Management Consultants" class="title-banner">
+    <main id="main-content" tabindex="-1">
+        <section class="home-hero">
+            <div class="content-wrapper home-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span>01</span> Houston, Texas · Since 1985</p>
+                    <h1>Clarity for<br>your <em>tax life.</em></h1>
+                    <p class="hero-lead">Tax preparation, planning and IRS representation with Christina Dharamsingh, Enrolled Agent and former IRS Revenue Agent.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="contact.html">Request an appointment <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="services.html">Explore services <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <div class="hero-plate">
+                    <div class="plate-engraving" aria-hidden="true">
+                        <img src="engraving.svg" width="480" height="450" alt="">
+                    </div>
+                    <div class="plate-caption">
+                        <span><b>Fig. 01</b> · <span class="plate-caption-title">The Christina garden</span><span class="plate-dedication">For Christina, in lilac</span></span>
+                        <span>Est. 1985</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 3: Mission Statement with Background -->
         <section class="page-section full-bleed mission-section">
             <div class="content-wrapper">
                 <div class="mission-content">
-                    <h3 class="mission-quote"><em>"Our goal is to minimize tax liability with proper tax planning and prevent Federal & state Audits by maintaining IRS compliance with rules & regulations"</em></h3>
+                    <h2 class="eyebrow"><span>02</span> Taxation Management Consultants</h2>
+                    <blockquote class="mission-quote">“Our goal is to minimize tax liability with proper tax planning and prevent Federal &amp; state Audits by maintaining IRS compliance with rules &amp; regulations”</blockquote>
                 </div>
             </div>
         </section>
@@ -65,18 +85,18 @@
         <section class="page-section full-bleed light-bold peace-section">
             <div class="content-wrapper">
                 <div class="peace-section-content">
-                    <h3><strong>ACHIEVING MENTAL PEACE</strong></h3>
-                    <h4><strong>TAXATION | MANAGEMENT | CONSULTING | BUSINESS RESTRUCTURING | REAL ESTATE (SINCE 1985)</strong></h4>
+                    <h2>Achieving mental peace</h2>
+                    <p class="eyebrow">Taxation | Management | Consulting | Business Restructuring | Real Estate (Since 1985)</p>
 
                     <hr class="section-divider">
 
                     <div class="profile-and-badge">
                         <div class="profile-image-container">
-                            <img src="image.png" alt="Christina Dharamsingh" class="profile-image">
+                            <img src="christina-portrait.webp" alt="Christina Dharamsingh" class="profile-image" width="520" height="781" loading="lazy" decoding="async">
                         </div>
                         <div class="irs-badge-container">
                             <div class="irs-badge-frame">
-                                <img src="enrolledagentseal.webp" alt="IRS Enrolled Agent" class="irs-badge">
+                                <img src="enrolledagentseal.webp" alt="IRS Enrolled Agent" class="irs-badge" width="405" height="398" loading="lazy" decoding="async">
                             </div>
                         </div>
                     </div>
@@ -99,14 +119,14 @@
         <section class="page-section full-bleed dark">
             <div class="content-wrapper">
                 <div class="enrolled-agents-box">
-                    <h3><strong>Enrolled Agents</strong></h3>
-                    <h4><strong>America's Tax Expert</strong></h4>
-                    <h4><strong>When you need a true tax professional, see an Enrolled Agent.</strong></h4>
+                    <h2>Enrolled Agents</h2>
+                    <p class="eyebrow">America's Tax Expert</p>
+                    <p><strong>When you need a true tax professional, see an Enrolled Agent.</strong></p>
                     <p>Enrolled Agents are the only federally licensed tax practitioners who specialize in taxation</p>
                     <p>and also have unlimited rights to represent taxpayers before the IRS.</p>
                     
                     <div class="enrolled-agent-image-wrapper">
-                        <img src="token.webp" alt="Enrolled Agent Token" class="enrolled-token-image">
+                        <img src="token.webp" alt="Enrolled Agent Token" class="enrolled-token-image" width="500" height="497" loading="lazy" decoding="async">
                     </div>
                     
                     <a href="learn.html" class="btn btn-primary">Read More About Enrolled Agents</a>
@@ -118,7 +138,7 @@
         <section class="page-section full-bleed bright-inverse">
             <div class="content-wrapper">
                 <div class="tax-extensions-box">
-                    <p class="section-title"><span style="text-decoration:underline"><strong>TAX EXTENSIONS</strong></span></p>
+                    <h2>Tax extensions</h2>
                     <p><span style="text-decoration:underline"><strong>2025 Individual Tax Return</strong></span><strong> - Individual deadline is: </strong><span style="text-decoration:underline"><strong>October 15th, 2026</strong></span><strong>. Complete data must be received by </strong><span style="text-decoration:underline"><strong>August 31st, 2026</strong></span><strong>!</strong></p>
                     <p><span style="text-decoration:underline"><strong>2025 Corporate Tax Return</strong></span><strong> - Corporation deadline is: </strong><span style="text-decoration:underline"><strong>September 15th, 2026</strong></span><strong>. Complete data must be received by </strong><span style="text-decoration:underline"><strong>July 31st, 2026</strong></span><strong>!</strong></p>
                     <p><strong>Returns would not be completed unless complete data is received.</strong></p>
@@ -130,9 +150,9 @@
         <section id="services" class="page-section full-bleed light has-divider">
             <div class="content-wrapper">
                 <div class="dropoff-content">
-                    <h3><span style="text-decoration:underline"><strong>DROPOFF & DELIVERY OF DATA</strong></span></h3>
-                    <h4><strong>CORPORATE | PARTNERSHIP | LLC</strong></h4>
-                    <p><strong>TAX PREPARATION - CTS will not complete any Corporation, Partnership, or LLC tax returns if our office does not receive complete documentation as indicated on the Tax Filing Checklist by </strong><span style="text-decoration:underline; color: rgb(16, 23, 244)"><strong>FEBRUARY 5th, 2026</strong></span><strong>.</strong></p>
+                    <h2>Dropoff &amp; delivery of data</h2>
+                    <p class="eyebrow">Corporate | Partnership | LLC</p>
+                    <p><strong>TAX PREPARATION - CTS will not complete any Corporation, Partnership, or LLC tax returns if our office does not receive complete documentation as indicated on the Tax Filing Checklist by </strong><u><strong>FEBRUARY 5th, 2026</strong></u><strong>.</strong></p>
                     <p><strong>Thank you for assisting us in filing your taxes on time.</strong></p>
                     
                     <div class="checklist-buttons">
@@ -147,12 +167,16 @@
     <!-- Footer -->
     <footer id="contact" class="footer-section dark">
         <div class="content-wrapper">
-            <p>(713) 781-8291</p>
-            <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            <div class="footer-office">
+                <p class="footer-name">Christina’s Tax Services, Inc.</p>
+                <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            </div>
+            <a href="tel:+17137818291">(713) 781-8291</a>
             <p class="copyright">©2026 Christina's Tax Services, Inc.</p>
         </div>
     </footer>
 
+    <script src="garden.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

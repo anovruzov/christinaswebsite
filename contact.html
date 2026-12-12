@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact — Christina's Tax Services</title>
     <meta name="description" content="Contact Christina’s Tax Services by email or phone. View office location and notice details.">
+    <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="shortcut icon" href="favicon.png" type="image/png">
@@ -16,24 +17,30 @@
     <!-- Header -->
     <header class="header">
         <div class="header-inner">
-            <div class="logo-center">
+            <div class="brand">
                 <a href="index.html">
-                    <img src="christina_logo.webp" alt="Christina's Tax Services" class="logo-image">
+                    <img src="butterfly.svg" width="38" height="38" alt="">
+                    <span><strong>Christina’s</strong><small>Tax services, inc.</small></span>
                 </a>
             </div>
-            <nav class="nav" id="main-nav">
-                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="nav-list" aria-expanded="false" hidden>Menu</button>
+            <div class="view-controls" hidden>
+                <label for="site-view">Site view</label>
+                <select id="site-view">
+                    <option value="professional">Professional View</option>
+                    <option value="christina">Christina's View</option>
+                    <option value="accessible">Accessible View</option>
+                </select>
+                <button type="button" id="motion-toggle">Pause motion</button>
+            </div>
+            <nav class="nav" id="main-nav" aria-label="Main navigation">
                 <ul class="nav-list" id="nav-list">
                     <li><a href="index.html">Home</a></li>
                     <li><a href="about.html">About</a></li>
                     <li><a href="services.html">Services</a></li>
                     <li><a href="checklist.html">Checklist</a></li>
                     <li><a href="news-events.html">News & Events</a></li>
-                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
                     <li><a href="learn.html">Learn</a></li>
                 </ul>
             </nav>
@@ -41,13 +48,19 @@
     </header>
 
     <!-- Main Content -->
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         <!-- Hero Section -->
         <section class="contact-hero">
             <div class="contact-hero-inner">
-                <h1>CONTACT US</h1>
+                <p class="eyebrow"><span>06</span> The Houston office</p>
+                <h1>Contact Christina</h1>
+                <p class="contact-intro">Call or write to request an appointment. Please don’t include tax documents or sensitive information in your initial email.</p>
                 <p>You can contact us by emailing: <a href="mailto:christinastax1@yahoo.com">christinastax1@yahoo.com</a></p>
-                <p>Or call us at: <span class="contact-phone">713-781-8291</span></p>
+                <p>Or call us at: <a href="tel:+17137818291" class="contact-phone">713-781-8291</a></p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="mailto:christinastax1@yahoo.com?subject=Appointment%20request">Email an appointment request <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#office">Find the office <span aria-hidden="true">↓</span></a>
+                </div>
             </div>
         </section>
 
@@ -63,15 +76,16 @@
 
                 <hr class="section-divider thin-divider">
 
-                <div class="contact-block">
+                <div class="contact-block" id="office">
                     <h2>OFFICE LOCATION</h2>
                     <p class="contact-emphasis">OUR ADDRESS IS 11757 KATY FREEWAY, SUITE 1050, 10TH FLOOR, HOUSTON, TX 77079.</p>
                     <p>We are in the Texas First Bank Building between Dairy Ashford and Kirkwood Drive.</p>
                     <p>If you’re visiting us, please exit DAIRY ASHFORD to get to us.</p>
+                    <a class="text-link" href="https://www.google.com/maps?q=11757+Katy+Fwy+Suite+1050,+Houston,+TX+77079">Open directions in Google Maps <span aria-hidden="true">↗</span></a>
                 </div>
 
                 <div class="contact-location-image">
-                    <img src="texas_first_bank_building.webp" alt="Texas First Bank Building" class="location-image">
+                    <img src="texas_first_bank_building.webp" alt="Texas First Bank Building" class="location-image" width="720" height="900" loading="lazy" decoding="async">
                 </div>
 
                 <div class="map-embed">
@@ -85,12 +99,16 @@
     <!-- Footer -->
     <footer id="contact" class="footer-section dark">
         <div class="content-wrapper">
-            <p>(713) 781-8291</p>
-            <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            <div class="footer-office">
+                <p class="footer-name">Christina’s Tax Services, Inc.</p>
+                <p>11757 Katy Freeway Suite 1050 | 77079</p>
+            </div>
+            <a href="tel:+17137818291">(713) 781-8291</a>
             <p class="copyright">©2026 Christina's Tax Services, Inc.</p>
         </div>
     </footer>
 
+    <script src="garden.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>
