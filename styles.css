@@ -1,6 +1,90 @@
+@font-face {
+    font-family: Fraunces;
+    src: url("fonts/fraunces-latin.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: Fraunces;
+    src: url("fonts/fraunces-latin-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 450;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("fonts/source-sans-3-latin-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 200 900;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Times New Roman"), local("Liberation Serif");
+    font-weight: 500;
+    size-adjust: 111.31%;
+    ascent-override: 87.86%;
+    descent-override: 22.91%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Fraunces Fallback";
+    src: local("Times New Roman Italic"), local("Liberation Serif Italic");
+    font-style: italic;
+    font-weight: 450;
+    size-adjust: 107.63%;
+    ascent-override: 90.87%;
+    descent-override: 23.69%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans Fallback";
+    src: local("Arial"), local("Liberation Sans");
+    font-weight: 200 500;
+    size-adjust: 92.66%;
+    ascent-override: 110.51%;
+    descent-override: 43.17%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans Fallback";
+    src: local("Arial Bold"), local("Liberation Sans Bold");
+    font-weight: 501 900;
+    size-adjust: 90.45%;
+    ascent-override: 113.22%;
+    descent-override: 44.23%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans Fallback";
+    src: local("Arial Italic"), local("Liberation Sans Italic");
+    font-style: italic;
+    font-weight: 200 500;
+    size-adjust: 90.25%;
+    ascent-override: 113.46%;
+    descent-override: 44.32%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Source Sans Fallback";
+    src: local("Arial Bold Italic"), local("Liberation Sans Bold Italic");
+    font-style: italic;
+    font-weight: 501 900;
+    size-adjust: 89.02%;
+    ascent-override: 115.03%;
+    descent-override: 44.93%;
+    line-gap-override: 0%;
+}
+
 :root {
-    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: Fraunces, "Fraunces Fallback", Georgia, serif;
+    --sans: "Source Sans 3", "Source Sans Fallback", system-ui, sans-serif;
     --edge: clamp(1.25rem, 5vw, 5rem);
     --width: 82rem;
     color-scheme: dark;
@@ -45,9 +129,10 @@ body {
     margin: 0;
     color: var(--ink);
     background: var(--paper);
-    font: 1rem/1.65 var(--sans);
+    font: 1.1rem/1.58 var(--sans);
     overflow-wrap: anywhere;
 }
+[data-view="accessible"] body { font-size: 1.125rem; line-height: 1.65; }
 [data-ready] :is(body, .header, .plate-engraving, .page-section, .practice-timeline, .checklist-docs, .about-card, .service-card, .extension-card, .doc-col, .footer-section) {
     transition: background-color .38s ease, color .38s ease, border-color .38s ease;
 }
@@ -64,12 +149,12 @@ p, ul, ol { margin: 0 0 1em; }
 p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
 h1, h2, h3, h4 {
     margin: 0 0 .48em;
-    font: 400 1.8rem/1.12 var(--serif);
-    letter-spacing: -.026em;
+    font: 500 1.8rem/1.15 var(--serif);
+    letter-spacing: -.018em;
 }
-h1 { font-size: clamp(2.8rem, 6.4vw, 6.3rem); line-height: .98; }
-h2 { font-size: clamp(2rem, 3.5vw, 3.35rem); }
-h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
+h1 { font-size: clamp(2.7rem, 6vw, 5.75rem); line-height: 1.02; }
+h2 { font-size: clamp(1.95rem, 3.35vw, 3.2rem); }
+h3 { font-size: clamp(1.35rem, 1.9vw, 1.9rem); }
 h1 strong, h2 strong { font-weight: inherit; }
 
 .content-wrapper, .header-inner {
@@ -103,8 +188,8 @@ h1 strong, h2 strong { font-weight: inherit; }
 }
 .brand a { display: flex; align-items: center; gap: .65rem; color: var(--ink); text-decoration: none; }
 .brand img { width: 2.45rem; flex: none; }
-.brand strong { display: block; font: 400 1.64rem/.98 var(--serif); letter-spacing: -.05em; }
-.brand small { display: block; margin-top: .29rem; font-size: .59rem; letter-spacing: .125em; text-transform: uppercase; }
+.brand strong { display: block; font: 500 1.58rem/1 var(--serif); letter-spacing: -.03em; }
+.brand small { display: block; margin-top: .29rem; font-size: .65rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .nav { grid-column: 2; grid-row: 1; }
 .nav-list {
     display: flex;
@@ -121,8 +206,8 @@ h1 strong, h2 strong { font-weight: inherit; }
     min-height: 44px;
     padding: .25rem .42rem;
     color: var(--ink);
-    font-size: .84rem;
-    font-weight: 550;
+    font-size: .94rem;
+    font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
 }
@@ -141,8 +226,9 @@ h1 strong, h2 strong { font-weight: inherit; }
 }
 .view-controls label {
     color: var(--muted);
-    font-size: .65rem;
-    letter-spacing: .13em;
+    font-size: .71rem;
+    font-weight: 600;
+    letter-spacing: .1em;
     text-transform: uppercase;
 }
 .view-controls select, #motion-toggle, .menu-toggle {
@@ -151,7 +237,7 @@ h1 strong, h2 strong { font-weight: inherit; }
     border: 1px solid var(--line);
     border-radius: 0;
     background: var(--panel);
-    font-size: .78rem;
+    font-size: .87rem;
 }
 #motion-toggle { grid-column: 1 / -1; justify-self: end; }
 @media (min-width: 63.01rem) {
@@ -233,9 +319,9 @@ main, .footer-section { position: relative; z-index: 1; }
 .eyebrow {
     margin-bottom: 1.25rem;
     color: var(--accent);
-    font: 650 .72rem/1.5 var(--sans);
+    font: 700 .78rem/1.5 var(--sans);
     text-transform: uppercase;
-    letter-spacing: .155em;
+    letter-spacing: .13em;
 }
 .eyebrow span {
     display: inline-block;
@@ -246,16 +332,16 @@ main, .footer-section { position: relative; z-index: 1; }
 }
 .home-hero { padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(2.25rem, 5vw, 4.5rem); }
 .home-grid, .about-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(1.75rem, 6vw, 6rem); align-items: center; }
-.home-hero h1 { font-size: clamp(3.1rem, 7.3vw, 7.3rem); margin-bottom: .29em; }
-.home-hero h1 em { color: var(--accent); font-weight: inherit; white-space: nowrap; }
-.hero-lead, .contact-intro { font-size: clamp(1.04rem, 1.8vw, 1.25rem); color: var(--muted); max-width: 43ch; }
+.home-hero h1 { font-size: clamp(3.1rem, 6.8vw, 6.8rem); margin-bottom: .29em; }
+.home-hero h1 em { color: var(--accent); font-weight: 450; white-space: nowrap; }
+.hero-lead, .contact-intro { font-size: clamp(1.14rem, 1.8vw, 1.35rem); color: var(--muted); max-width: 43ch; }
 .hero-actions, .checklist-buttons { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: center; margin-top: 1.7rem; }
 .btn, .text-link {
     display: inline-flex;
     gap: .7rem;
     align-items: center;
     min-height: 44px;
-    font-size: .9rem;
+    font-size: .98rem;
     font-weight: 650;
 }
 .btn {
@@ -282,9 +368,9 @@ main, .footer-section { position: relative; z-index: 1; }
     justify-content: space-between;
     gap: .65rem;
     padding-top: .63rem;
-    font-size: .66rem;
-    font-weight: 570;
-    letter-spacing: .115em;
+    font-size: .73rem;
+    font-weight: 650;
+    letter-spacing: .10em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -305,8 +391,8 @@ main, .footer-section { position: relative; z-index: 1; }
 .mission-quote {
     margin: 0;
     max-width: 34ch;
-    font: italic 400 clamp(1.55rem, 3.15vw, 3rem)/1.22 var(--serif);
-    letter-spacing: -.022em;
+    font: italic 450 clamp(1.55rem, 3vw, 2.85rem)/1.24 var(--serif);
+    letter-spacing: -.014em;
 }
 .peace-section-content, .dropoff-content, .enrolled-agents-box, .tax-extensions-box,
 .learn-page .about-card, .tips-box { max-width: 58rem; }
@@ -401,12 +487,15 @@ main, .footer-section { position: relative; z-index: 1; }
 .about-columns { columns: 2; column-gap: 2.5rem; padding-left: 1.35rem; }
 .about-columns li { break-inside: avoid; margin-bottom: .35rem; }
 .checklist-hero .hero-sub { max-width: 65ch; }
+.tax-extensions-box, .extension-grid, .extension-full, .hero-sub-discount, a[href^="tel:"] {
+    font-variant-numeric: lining-nums tabular-nums;
+}
 .hero-sub-discount { color: var(--accent); }
 .extension-full, .body-block { margin-top: 1.5rem; }
 .extension-full, .notice-block { border: 1px solid var(--line); }
 .extension-callout { margin-top: 1.3rem; font-weight: 650; }
 .extension-list li + li, .doc-col li + li { margin-top: .5rem; }
-.doc-box { font: 400 clamp(2rem, 4vw, 3.5rem)/1.15 var(--serif); }
+.doc-box { font: 500 clamp(2rem, 4vw, 3.5rem)/1.15 var(--serif); }
 .doc-col ul { padding: 0; list-style: none; }
 .doc-col a { display: inline-flex; min-height: 44px; align-items: center; }
 .news-content, .contact-content { display: grid; gap: 2rem; }
@@ -416,7 +505,7 @@ main, .footer-section { position: relative; z-index: 1; }
 .contact-content .thin-divider { display: none; }
 .contact-location-image { grid-row: 1 / span 2; grid-column: 2; }
 .location-image { display: block; width: 100%; max-height: 30rem; object-fit: cover; }
-.map-embed { grid-column: 1 / -1; border: 1px solid var(--line); aspect-ratio: 5/2; min-height: 14rem; }
+.map-embed { grid-column: 1 / -1; border: 1px solid var(--line); aspect-ratio: 5/2; min-height: 14rem; max-width: 100%; }
 .map-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
 .learn-page .page-section:not(.learn-hero) { padding-block: clamp(1.1rem, 2vw, 1.7rem); }
 .learn-page .about-card { border-inline-start: 1px solid var(--line); }
@@ -424,7 +513,7 @@ main, .footer-section { position: relative; z-index: 1; }
 .footer-section { padding-block: 2rem; border-top: 1px solid var(--line); background: var(--wash); }
 .footer-section .content-wrapper { display: flex; flex-wrap: wrap; align-items: baseline; gap: .65rem 2rem; }
 .footer-section p { margin: 0; }
-.footer-name { font: 1.3rem var(--serif); }
+.footer-name { font: 500 1.3rem var(--serif); }
 .footer-office p + p, .copyright { color: var(--muted); font-size: .85rem; }
 .copyright { margin-inline-start: auto !important; }
 @keyframes entry {
