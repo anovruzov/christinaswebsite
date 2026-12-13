@@ -24,7 +24,7 @@ window.createChristinaGarden = function () {
     let width, height, palette, previousPalette, paletteStart = 0, frame = 0, seen = 0;
     let visibleTime = 2000, lastBotany = -1000, budget = 0, slowFrames = 0, fastFrames = 0, light = false;
     let paused = true;
-    let ambient = root.dataset.view !== 'christina';
+    let ambient = root.dataset.view === 'accessible';
 
     let seed = 0x2c15;
     const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -68,7 +68,6 @@ window.createChristinaGarden = function () {
             line: css.getPropertyValue('--garden').trim(),
             stroke: css.getPropertyValue('--wings').trim(),
             wash: css.getPropertyValue('--wing-fill').trim(),
-            strength: root.dataset.view === 'christina' ? 1.34 : 1,
         };
     }
 
@@ -113,7 +112,7 @@ window.createChristinaGarden = function () {
             const y = height * s.y;
             const reach = Math.min(width * s.reach, 165) * s.side;
             const rise = Math.min(height * s.rise, 245);
-            ctx.globalAlpha = .2 * palette.strength;
+            ctx.globalAlpha = .2;
             ctx.beginPath();
             ctx.moveTo(x, y);
             for (let j = 1; j <= 10; j++) {
@@ -121,7 +120,7 @@ window.createChristinaGarden = function () {
                 ctx.lineTo(x + reach * Math.sin(p * s.crook * 1.65) + p * breeze, y - p * rise);
             }
             ctx.stroke();
-            ctx.globalAlpha = .24 * palette.strength;
+            ctx.globalAlpha = .24;
             for (let j = 1; j <= 7; j++) {
                 const p = j / 8;
                 const opening = staticView ? 1 : .86 + .14 * Math.sin(time * .00021 + s.phase + p * 2.8);
@@ -201,7 +200,7 @@ window.createChristinaGarden = function () {
             const by = Math.max(24, Math.min(height - 24, y + b.dy));
             const flap = staticView ? .82 : .26 + .74 * Math.abs(Math.cos(seconds * (5 + b.speed) + b.phase));
             const tilt = Math.sin(phase * 1.25) * .62;
-            const alpha = .49 * palette.strength;
+            const alpha = .49;
             if (!staticView && !light && time - b.lastDot > 310) {
                 const dot = b.trail[b.trailStep];
                 dot.x = b.xOld;

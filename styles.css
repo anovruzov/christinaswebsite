@@ -1,26 +1,8 @@
 :root {
-    color-scheme: light;
-    --paper: #faf9f5;
-    --panel: #fffefa;
-    --wash: #f3efe8;
-    --header: #faf9f5f5;
-    --ink: #232221;
-    --muted: #5e554b;
-    --accent: #70502e;
-    --line: #cfc6b8;
-    --button: #2f2924;
-    --button-ink: #fffefa;
-    --garden: #7d7469;
-    --wings: #795f46;
-    --wing-fill: #e1cdad;
-    --focus: #795100;
     --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
     --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --edge: clamp(1.25rem, 5vw, 5rem);
     --width: 82rem;
-}
-
-:root[data-view="christina"] {
     color-scheme: dark;
     --paper: #180f22;
     --panel: #22162e;
@@ -39,6 +21,7 @@
 }
 
 :root[data-view="accessible"] {
+    color-scheme: light;
     --paper: #fff;
     --panel: #fff;
     --wash: #eef4f7;
@@ -292,7 +275,7 @@ main, .footer-section { position: relative; z-index: 1; }
     border: 1px solid var(--line);
 }
 .plate-engraving::before { content: ""; position: absolute; inset: .5rem; border: 1px solid var(--line); opacity: .55; }
-.plate-engraving img { display: block; width: 94%; height: auto; filter: saturate(.4); }
+.plate-engraving img { display: block; width: 94%; height: auto; }
 [data-view="accessible"] .plate-engraving img { filter: grayscale(1) contrast(1.6); }
 .plate-caption {
     display: flex;

@@ -45,7 +45,7 @@
         motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
         if (paused || forcedColors.matches) routeAnimation?.cancel();
         if (!garden && !forcedColors.matches && window.Path2D) garden = window.createChristinaGarden?.();
-        garden?.setAmbient(!forestView);
+        garden?.setAmbient(root.dataset.view === 'accessible');
         garden?.setPaused(paused || forcedColors.matches);
         forest?.setState(forestView, paused);
     }
@@ -191,7 +191,7 @@
         requestPage(url).catch(() => {});
     }
 
-    viewSelect.value = root.dataset.view || 'professional';
+    viewSelect.value = root.dataset.view;
     views.hidden = false;
     setMenu(false);
     syncPage();
