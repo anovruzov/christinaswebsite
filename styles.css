@@ -268,6 +268,7 @@ main, .footer-section { position: relative; z-index: 1; }
 }
 .peace-section-content, .dropoff-content, .enrolled-agents-box, .tax-extensions-box,
 .learn-page .about-card, .tips-box { max-width: 58rem; }
+.tax-deadline { text-decoration: underline; }
 .profile-and-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding-block: 1rem; }
 .profile-image { display: block; width: 10rem; aspect-ratio: 4/5; object-fit: cover; object-position: top; }
 .irs-badge, .enrolled-token-image { display: block; width: 6.5rem; }
