@@ -24,6 +24,7 @@ window.createChristinaGarden = function () {
     let width, height, palette, previousPalette, paletteStart = 0, frame = 0, seen = 0;
     let visibleTime = 2000, lastBotany = -1000, budget = 0, slowFrames = 0, fastFrames = 0, light = false;
     let paused = true;
+    let ambient = root.dataset.view !== 'christina';
 
     let seed = 0x2c15;
     const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
@@ -89,8 +90,10 @@ window.createChristinaGarden = function () {
     function resize() {
         width = Math.max(1, document.documentElement.clientWidth);
         height = Math.max(1, window.innerHeight);
-        sizeLayer(botany, 890000);
-        sizeLayer(garden, 1050000);
+        if (ambient) {
+            sizeLayer(botany, 890000);
+            sizeLayer(garden, 1050000);
+        }
         if (motion.start) sizeLayer(flight, 1050000);
         paintStill();
         lastBotany = -1000;
@@ -290,11 +293,19 @@ window.createChristinaGarden = function () {
     }
 
     function paintStill() {
+        if (!ambient) return;
         drawBotany(visibleTime, paused);
         drawGarden(visibleTime, 0, performance.now(), paused);
     }
 
     function draw(now) {
+        frame = 0;
+        if (ambient) drawAmbient(now);
+        if (motion.start) drawFlight(now);
+        if (ambient || motion.start) frame = requestAnimationFrame(draw);
+    }
+
+    function drawAmbient(now) {
         const dt = seen ? Math.min(now - seen, 80) : 16.67;
         seen = now;
         visibleTime += dt;
@@ -316,8 +327,6 @@ window.createChristinaGarden = function () {
             drawBotany(visibleTime, false);
             lastBotany = now;
         }
-        if (motion.start) drawFlight(now);
-        frame = requestAnimationFrame(draw);
     }
 
     function sync() {
@@ -326,7 +335,7 @@ window.createChristinaGarden = function () {
         if (paused || document.hidden) {
             if (motion.start) clearFlight();
             if (!document.hidden) paintStill();
-        } else {
+        } else if (ambient || motion.start) {
             frame = requestAnimationFrame(draw);
         }
     }
@@ -339,6 +348,7 @@ window.createChristinaGarden = function () {
         motion.y = y;
         flight.canvas.hidden = false;
         sizeLayer(flight, 1050000);
+        if (!frame) frame = requestAnimationFrame(draw);
     }
 
     function reveal() {
@@ -347,19 +357,34 @@ window.createChristinaGarden = function () {
 
     palette = readPalette();
     clearFlight();
+    showAmbient();
     resize();
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pointermove', event => {
-        if (event.pointerType === 'touch' || paused) return;
+        if (event.pointerType === 'touch' || paused || !ambient) return;
         pointer.x = event.clientX;
         pointer.y = event.clientY;
     }, { passive: true });
     document.addEventListener('pointerout', event => {
         if (!event.relatedTarget) pointer.x = pointer.y = -500;
     });
+    function showAmbient() {
+        for (const { canvas } of [botany, garden]) {
+            canvas.hidden = !ambient;
+            if (!ambient) canvas.width = canvas.height = 1;
+        }
+    }
+
     return {
         launch, reveal, setView,
+        setAmbient(value) {
+            if (ambient === value) return;
+            ambient = value;
+            showAmbient();
+            if (ambient) resize();
+            sync();
+        },
         setPaused(value) {
             paused = value;
             pointer.x = pointer.y = -500;

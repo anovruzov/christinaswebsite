@@ -9,6 +9,7 @@
     const compact = matchMedia('(max-width: 48rem)');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const forcedColors = matchMedia('(forced-colors: active)');
+    const forest = window.createChristinaForest?.();
     let garden;
     let routeAnimation;
     let menuOpen = false;
@@ -40,10 +41,13 @@
 
     function syncMotion() {
         const paused = isPaused();
+        const forestView = root.dataset.view === 'christina' && !forcedColors.matches;
         motionButton.textContent = paused ? 'Resume motion' : 'Pause motion';
         if (paused || forcedColors.matches) routeAnimation?.cancel();
         if (!garden && !forcedColors.matches && window.Path2D) garden = window.createChristinaGarden?.();
+        garden?.setAmbient(!forestView);
         garden?.setPaused(paused || forcedColors.matches);
+        forest?.setState(forestView, paused);
     }
 
     function setMenu(open) {
@@ -198,6 +202,7 @@
         root.dataset.view = viewSelect.value;
         savePreference('christina-view', viewSelect.value);
         garden?.setView();
+        syncMotion();
     });
     motionButton.addEventListener('click', () => {
         root.dataset.motion = isPaused() ? 'playing' : 'paused';

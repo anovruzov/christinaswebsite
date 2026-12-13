@@ -186,6 +186,66 @@ h1 strong, h2 strong { font-weight: inherit; }
 }
 #botany, #garden { z-index: 0; }
 #flight { z-index: 5; }
+#christina-forest {
+    --forest-size: 1080;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #180f22 url("forest/canopy-1080.webp") center / cover no-repeat;
+}
+[data-view="christina"] #christina-forest { display: block; }
+#christina-forest video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+}
+#christina-forest video.is-playing { opacity: 1; }
+#christina-forest::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #180f22f5 0%, #180f22e6 41%, #180f22b5 56%, #180f222b 75%, #180f224d);
+}
+@media (min-width: 90rem), (min-width: 66rem) and (min-resolution: 1.4dppx) {
+    #christina-forest { --forest-size: 1440; background-image: url("forest/canopy-1440.webp"); }
+}
+@media (min-width: 125rem), (min-width: 82rem) and (min-resolution: 1.8dppx) {
+    #christina-forest { --forest-size: 2160; background-image: url("forest/canopy-2160.webp"); }
+}
+[data-view="christina"] .plate-engraving {
+    background: transparent;
+    border-color: #e0bafa57;
+}
+[data-view="christina"] .plate-engraving img { visibility: hidden; }
+[data-view="christina"] .plate-caption { background: #180f22ec; padding: .6rem .7rem; }
+[data-view="christina"] .about-hero-text {
+    background: #180f22e8;
+    border: 1px solid var(--line);
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+}
+[data-view="christina"] main > :not(:first-child, .mission-section, .bright-inverse, .practice-timeline, .checklist-docs) {
+    background-color: #180f22ec;
+}
+@media (max-width: 48rem) {
+    #christina-forest::after { background: #180f22e8; }
+}
+@media (max-width: 48rem) and (orientation: portrait) {
+    #christina-forest { --forest-size: portrait; background-image: url("forest/canopy-portrait.webp"); }
+    [data-view="christina"] body:has(.home-hero) #christina-forest::after {
+        background: linear-gradient(180deg, #180f2299, #180f2238 23%, #180f222b 39%, #180f22ed 58%, #180f22f7 78%);
+    }
+    [data-view="christina"] .home-grid { row-gap: 1.15rem; }
+    [data-view="christina"] .hero-plate { grid-row: 1; width: 100%; }
+    [data-view="christina"] .plate-engraving { height: clamp(220px, 29vh, 280px); aspect-ratio: auto; }
+    [data-view="christina"] .plate-engraving img { height: 100%; width: auto; }
+    [data-view="christina"] .hero-copy { background: #180f22de; }
+}
 main, .footer-section { position: relative; z-index: 1; }
 .eyebrow {
     margin-bottom: 1.25rem;
@@ -233,7 +293,6 @@ main, .footer-section { position: relative; z-index: 1; }
 }
 .plate-engraving::before { content: ""; position: absolute; inset: .5rem; border: 1px solid var(--line); opacity: .55; }
 .plate-engraving img { display: block; width: 94%; height: auto; filter: saturate(.4); }
-[data-view="christina"] .plate-engraving img { filter: brightness(1.45); }
 [data-view="accessible"] .plate-engraving img { filter: grayscale(1) contrast(1.6); }
 .plate-caption {
     display: flex;
@@ -445,4 +504,5 @@ main, .footer-section { position: relative; z-index: 1; }
 }
 @media (forced-colors: active) {
     #botany, #garden, #flight, .plate-engraving { display: none; }
+    [data-view="christina"] #christina-forest { display: none; }
 }
